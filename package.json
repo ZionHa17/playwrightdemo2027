@@ -1,0 +1,11 @@
+{
+  "name": "lancyr-demo",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  },
+  "packageManager": "pnpm@10.34.10"
+}

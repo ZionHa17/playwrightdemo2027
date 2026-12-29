@@ -1,0 +1,13 @@
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+*.zip
+/video/
+/DEMO.md
+*.mp3
+*.mp4
+*.webm
+.env
+.env.*
