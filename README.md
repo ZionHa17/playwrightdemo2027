@@ -1,52 +1,47 @@
-# Voor het eerst met Playwright
+# Playwright op Lancyr
 
-Kan een bezoeker van [Lancyr](https://www.lancyr.nl/) via **Ons verhaal** nog steeds lezen wie Lancyr is? Playwright bestuurt een echte browser. Je beschrijft de klik én de verwachte uitkomst in TypeScript. Playwright Test voert de stappen uit en maakt een rapport. Herhaal je de controle na een wijziging, dan kun je ontdekken of iets dat eerder werkte stuk is gegaan.
+Playwright bedient een browser en controleert wat er na een handeling gebeurt. Hier klik je op **Ons verhaal** en controleer je het adres en de kop van de pagina. Daarna kun je zelf [de link Vacatures testen](OEFENINGEN.md#4-vacatures).
 
-> **Nu ben jij aan de beurt.** [Probeer de link Vacatures](OEFENINGEN.md#4-vacatures). Start `bash demo.sh`, kies eenmalig **14** en open daarna oefening 4. Je voegt zelf de zesde test toe.
+## Starten
 
-**[Zelf oefenen](OEFENINGEN.md)** · **[Probleem oplossen](PROBLEEMOPLOSSING.md)** · [Bestanden](#bestanden) · [Begrippen](#begrippen)
+Je hebt Bash, Node.js 24 met Corepack en internet nodig. Gebruik op Windows bijvoorbeeld Git Bash. Pak de ZIP uit en open de map met `demo.sh` in je editor. Open daar een terminal.
 
-## Begin hier
-
-Je hebt Bash, Node.js 24 met Corepack en internet nodig. Gebruik op Windows bijvoorbeeld Git Bash. Voor de zichtbare browser heb je een grafische omgeving nodig.
-
-**Heb je een ZIP gekregen?** Pak hem uit en open een terminal in de map met `demo.sh`. Sla de twee Git-commando’s over.
-
-**Gebruik je Git?** Haal het project eenmalig op.
+<details>
+<summary>Project ophalen met Git in plaats van de ZIP</summary>
 
 ```bash
 git clone https://github.com/ZionHa17/playwrightdemo2027.git
 cd playwrightdemo2027
 ```
 
-Open vanuit de projectmap het keuzemenu.
+</details>
 
 ```bash
 bash demo.sh
 ```
 
-| Kies | Wat gebeurt er? |
-|---|---|
-| **14** · eenmalig | Corepack start pnpm om de pakketten te installeren. Playwright installeert Chromium. Wacht tot het menu terugkomt. |
-| **S** · kijk mee | De browser opent Lancyr, kiest zo nodig alleen noodzakelijke cookies en klikt op **Ons verhaal**. Na de controles sluit de browser vanzelf. Verwacht `1 passed`. |
-| **12** · bekijk het resultaat | Open **Ons verhaal vertelt wie Lancyr is**. Klap *Test Steps* uit. Open bij *Traces* de voorvertoning en vergelijk *Before* en *After* bij de klik. Stop de rapportserver met Ctrl+C. |
-| **0** · afsluiten | Je komt terug in de terminal. Met `bash demo.sh` kun je later verder. |
+Kies telkens één optie en druk op Enter.
 
-Zie je `1 failed`? Bekijk direct het rapport met **12**. Een nieuwe test vervangt het vorige rapport. [Zo lees je de foutmelding](PROBLEEMOPLOSSING.md).
+1. **14** installeert de pakketten en Chromium. Dit hoeft maar één keer.
+2. **S** opent [Lancyr](https://www.lancyr.nl/) en klikt op **Ons verhaal**. Kijk mee zonder zelf te klikken. De browser sluit vanzelf. Verwacht `1 passed`.
+3. **12** opent het rapport. Klik op de testnaam en klap *Test Steps* uit. Open bij *Traces* de voorvertoning en vergelijk *Before* en *After* bij de klik. Druk in de terminal op Ctrl+C om terug te keren.
+
+Zie je `1 failed`? Bekijk het rapport vóór je een nieuwe test start. [Hulp bij fouten](PROBLEEMOPLOSSING.md).
+
+## Zelf proberen
+
+| Ik wil… | Kies in het menu |
+|---|---|
+| De opdracht aan het einde van de video doen | **10** en volg [Vacatures](OEFENINGEN.md#4-vacatures) |
+| De code stap voor stap volgen | **9** voor [de cookievoorkeuren](OEFENINGEN.md) |
+| De mobiele pagina vergelijken | **M** en daarna **12** |
+| Een fout onderzoeken | **11** en daarna **12** |
+| Alle gewone tests draaien | **2** voor vijf tests, zes als je Vacatures hebt toegevoegd |
+| Afsluiten | **0** |
 
 ## Waarom ziet mijn rapport er anders uit?
 
-De video toont **drie geslaagde uitvoeringen van Ons verhaal** (Chromium, Firefox en mobiele emulatie) **en één bewuste fout** in hetzelfde rapport. In dit project kies je de onderdelen zelf. **12** opent het rapport van de laatste testuitvoering. Het telt eerdere keuzes niet bij elkaar op.
-
-| Wat wil je terugzien? | Keuzes | Verwacht bij een ongewijzigd project |
-|---|---|---|
-| Ons verhaal op desktop | **S → 12** | Eén geslaagde test met trace |
-| Over ons op een nagebootste telefoon | **M → 12** | Dezelfde testnaam, met de stap *Open Over ons* |
-| De verkeerde titel onderzoeken | **11 → 12** | Eén mislukte titelcontrole |
-| Alle gewone tests in Chromium | **2 → 12** | Vijf geslaagde tests |
-| Je eigen Vacatures-test | [Oefening 4](OEFENINGEN.md#4-vacatures), dan **3 → Vacatures → 12** | Eén geslaagde test na het opslaan |
-
-**10** opent Codegen. Het registreert je handelingen en stelt code voor. Pas als je de code in een testbestand opslaat en de test uitvoert, krijg je een nieuw rapport.
+De video toont drie uitvoeringen van *Ons verhaal* en één bewuste fout samen. **12** toont alleen de laatste testuitvoering. Na **S** zie je dus één test. Codegen maakt geen rapport.
 
 ## Wat heb je zojuist getest?
 
@@ -63,8 +58,6 @@ await expect(page.getByRole('heading', { name: 'Wij zijn Lancyr' })).toBeVisible
 3. Controleer of de bezoeker de kop **Wij zijn Lancyr** kan zien.
 
 Als de pagina na de klik leeg blijft op het juiste adres, slaagt stap 2 en faalt stap 3. Groen zegt alleen iets over de uitgevoerde controles.
-
-Wil je zelf een test schrijven? [Ga naar Vacatures](OEFENINGEN.md#4-vacatures). Wil je eerst regel voor regel meekijken? [Begin met de cookievoorkeuren](OEFENINGEN.md).
 
 ## Bestanden
 
@@ -98,6 +91,8 @@ Na installatie bevat `node_modules/` de lokale programma’s. Na een test vind j
 
 ## Commando’s
 
+Je kunt de tests ook rechtstreeks vanuit de projectmap starten. Het menu toont bij elke keuze het bijbehorende commando.
+
 | Wat wil je doen? | Commando |
 |---|---|
 | Vertraagd meekijken en trace bewaren | `bash demo.sh presentatie` |
@@ -115,9 +110,6 @@ Na installatie bevat `node_modules/` de lokale programma’s. Na een test vind j
 | TypeScript controleren | `bash demo.sh typecheck` |
 | Alleen de opzettelijke fout | `bash demo.sh foutdemo` |
 | Laatste HTML-rapport openen | `bash demo.sh rapport` |
-
-Geef opties zoals `--grep` direct na de opdracht mee. Gebruik bij voorkeur een kleine selectie. In `playwright.config.ts` staat één worker, dus de tests lopen na elkaar. Er zijn geen automatische herkansingen.
-
 
 Voor een eerste test zonder menu gebruik je `bash demo.sh install` en daarna `bash demo.sh basis`. Voor Firefox en WebKit kies je eerst **15** of gebruik je `bash demo.sh install chromium firefox webkit`.
 

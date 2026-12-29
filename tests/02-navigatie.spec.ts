@@ -30,6 +30,13 @@ test.describe('Vanaf de homepage', () => {
     });
   });
 
+  // Oefening 4. Plak de klik uit Codegen hieronder en verwijder de vijf commentaartekens (//).
+  // test('Vacatures opent de vacaturepagina', async ({ page }) => {
+  //   KLIK
+  //   await expect(page).toHaveURL('/vacatures/');
+  //   await expect(page.getByRole('heading', { name: 'Kom werken bij Lancyr' })).toBeVisible();
+  // });
+
   // Per link leggen we vast waar de bezoeker na eventuele doorverwijzingen uitkomt.
   const bestemmingen = [
     { link: 'Privacy', pad: '/juridisch/privacy/', kop: 'Privacy Statement' },

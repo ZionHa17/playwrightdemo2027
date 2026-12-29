@@ -45,34 +45,13 @@ De woorden mogen onderdeel zijn van een langere titel. Hier weten we dat de spee
 
 ## 4. Vacatures
 
-**Schrijf je eerste test in vijf minuten.** Je kunt hier direct beginnen. Open `bash demo.sh` en kies bij een nieuwe installatie eerst **14**.
+**Wat moet een bezoeker zien na een klik op Vacatures?** Bedenk eerst welk adres en welke kop je verwacht. Je gaat de klik opnemen en twee controles uitvoeren.
 
-**Bedenk vóór je klikt** hoe je weet dat je op de vacaturepagina bent. Wat verwacht je in de adresbalk te zien? Welke kop zou je als bezoeker willen lezen?
-
-### A. Zet je test klaar
-
-Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts) in je editor. Zoek `const bestemmingen`. Plak dit blok op de lege regel boven het commentaar bij die lijst, binnen `test.describe`. Laat de andere tests staan. De voorbereiding in `beforeEach` opent de homepage en regelt de cookies.
-
-```ts
-  test('Vacatures opent de vacaturepagina', async ({ page }) => {
-    // Plak hier de klik uit Codegen.
-    await expect(page).toHaveURL('/vacatures/');
-    await expect(page.getByRole('heading', { name: 'Kom werken bij Lancyr' })).toBeVisible();
-  });
-```
-
-### B. Neem één klik op
-
-1. Kies **10** in het menu. Je krijgt een browser en een venster met gegenereerde code. Kies zo nodig alleen noodzakelijke cookies.
-2. Scrol op de homepage naar de links onderaan. Klik op **Vacatures**. Blijf op de informatiepagina en open geen sollicitatieformulier.
-3. Zoek in Codegen de opdracht met `Vacatures` die eindigt op `.click();`. Kopieer alleen die opdracht, zonder imports, navigatie of cookiehandelingen.
-4. Vervang de commentaarregel in je editor door de klik. Sla het bestand op. Sluit de Codegen-vensters.
-
-### C. Controleer het resultaat
-
-Kies **3** en typ `Vacatures`. Open daarna **12**. Zoek de klik, de controle op het adres en de controle op de kop. Waarom zou alleen een succesvolle klik onvoldoende zijn?
-
-**Controle** — bij deze selectie verwacht je één geslaagde test. Vanaf nu telt optie **2** zes tests zolang je toevoeging in het bestand staat.
+1. Start `bash demo.sh`. Kies bij een nieuwe installatie eerst **14** en daarna **10**. Codegen opent een browser en een venster met code.
+2. Kies zo nodig alleen noodzakelijke cookies. Scrol naar de links onderaan de homepage en klik op **Vacatures**. Stop op de informatiepagina.
+3. Kopieer uit Codegen alleen de opdracht met `Vacatures` die eindigt op `.click();`. Sluit de vensters. De rest van de navigatie is al geregeld in `beforeEach`.
+4. Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts). Zoek het losse woord `KLIK` in oefening 4. Vervang dit woord door de gekopieerde opdracht. Haal daarna de `//` aan het begin van de vijf testregels weg, van `test('Vacatures` tot en met `});`. Sla op.
+5. Kies **3**, typ `Vacatures` en druk op Enter. Verwacht `1 passed`. Kies **12**. Kun je de klik en beide controles terugvinden?
 
 <details>
 <summary>Vergelijk je test met een mogelijke uitwerking</summary>
@@ -89,7 +68,7 @@ Codegen kan een iets andere locator voorstellen. Een klik kan ook slagen als de 
 
 </details>
 
-Wil je de oorspronkelijke vijf tests terug? Verwijder dan alleen het blok dat je bij A hebt toegevoegd, van `test('Vacatures` tot en met de bijbehorende `});`, en sla op.
+Wil je de oorspronkelijke vijf tests terug? Zet de vijf regels weer in commentaar met `//` en sla op.
 
 ## Extra uitdaging
 

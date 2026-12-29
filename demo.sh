@@ -12,22 +12,22 @@ menu() {
 
   Lancyr  |  Playwright-demo
   ────────────────────────────────────────────
-  Eerste keer? Kies 14 om Chromium te installeren.
-  Meekijken: S → 12       Zelf oefenen: 10 → 3 → 12
+  Eerste keer? Kies 14, daarna S en dan 12.
+  Oefening Vacatures: kies 10 en open tests/02-navigatie.spec.ts.
    S  Kijk mee hoe Lancyr ‘Ons verhaal’ opent
   12  Bekijk het rapport van de laatste testuitvoering
    M  Vergelijk dezelfde test op een nagebootste telefoon
 
   Zelf proberen
-   1  Eerste codevoorbeeld     8  Teststappen bekijken (UI Mode)
-   2  Alle tests (Chromium)    9  Stap voor stap (Inspector)
+   1  Cookievoorkeuren         8  Teststappen bekijken (UI Mode)
+   2  Alle tests (Chromium)   9  Stap voor stap (Inspector)
    3  Zoeken op testnaam      10  Klikken opnemen (Codegen) · Vacatures
-   4  Alle tests zichtbaar    11  Bewuste foutdemo
+   4  Chromium met venster    11  Bewuste foutdemo
 
   Browsers en installatie
    5  Firefox                 13  TypeScript controleren
    6  WebKit                  14  Installeren (Chromium)
-   7  Alle drie browsers      15  Alles installeren
+   7  Alle drie browsers      15  Alle browsers installeren
    0  Afsluiten
 MENU
     read -r -p 'Kies een nummer, S of M en druk op Enter > ' keuze || return 0
@@ -40,8 +40,8 @@ MENU
       3)
         read -r -p 'Deel van de testnaam, bijvoorbeeld Ons verhaal (Enter = terug) > ' naam || return 0
         [[ -n "$naam" ]] || continue
-        if [[ "$naam" == Vacatures ]] && ! grep -qi 'Vacatures' tests/*.spec.ts; then
-          echo 'Voeg eerst je eigen test toe volgens oefening 4 in OEFENINGEN.md. Codegen slaat de test niet automatisch op.'
+        if [[ "$naam" == [Vv]acatures ]] && ! grep -Eiq '^[[:space:]]*test[(].*vacatures' tests/*.spec.ts; then
+          echo 'De test staat nog in commentaar. Open tests/02-navigatie.spec.ts en volg oefening 4 in OEFENINGEN.md.'
           continue
         fi
         actie=(test --grep "$naam") ;;
@@ -54,7 +54,7 @@ MENU
       10)
         echo 'Oefening 4 in OEFENINGEN.md — Vacatures'
         echo 'Welke uitkomst verwacht je? Kies alleen noodzakelijke cookies en klik onderaan de homepage op Vacatures.'
-        echo 'Plak de klik in het voorbeeld uit oefening 4. Sla op en kies 3 om op Vacatures te zoeken.'
+        echo 'Kopieer de opdracht met Vacatures en .click() voordat je Codegen sluit.'
         actie=(codegen) ;;
       11) actie=(foutdemo) ;;
       12)
@@ -79,9 +79,9 @@ MENU
     if bash demo.sh "${actie[@]}"; then
       case "${actie[0]}" in
         install) echo 'Kies S om mee te kijken of 10 om zelf een klik op te nemen.' ;;
-        codegen) echo 'Codegen maakt geen rapport. Sla je test op, kies 3 en typ Vacatures. Kies daarna 12.' ;;
+        codegen) echo 'Open tests/02-navigatie.spec.ts. Zoek KLIK en volg oefening 4 in OEFENINGEN.md.' ;;
         foutdemo) echo 'De titelcontrole slaagt. Zet de oorspronkelijke titel terug voor de volgende oefening.' ;;
-        test|basis|browser|alle|presentatie|mobiel) echo 'Geslaagd. Kies 12 en open de test om de klik en de controles terug te zien.' ;;
+        test|basis|browser|alle|presentatie|mobiel) echo 'Kies 12 om het rapport te openen.' ;;
       esac
     else
       if [[ $? == 130 ]]; then
@@ -105,6 +105,12 @@ if [[ "$opdracht" == menu ]]; then
 fi
 
 if [[ "$opdracht" == install ]]; then
+  for programma in node corepack; do
+    if ! command -v "$programma" >/dev/null; then
+      echo "$programma ontbreekt. Installeer Node.js 24 met Corepack en open een nieuwe terminal." >&2
+      exit 1
+    fi
+  done
   corepack pnpm install --frozen-lockfile
   exec "$pw" install "${@:-chromium}"
 fi
