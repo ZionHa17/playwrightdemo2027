@@ -20,7 +20,7 @@ menu() {
   Zelf proberen
    1  Eerste codevoorbeeld     8  Teststappen bekijken (UI Mode)
    2  Alle tests (Chromium)    9  Stap voor stap (Inspector)
-   3  Zoeken op testnaam      10  Klikken opnemen (Codegen)
+   3  Zoeken op testnaam      10  Vacatures oefenen (Codegen)
    4  Alle tests zichtbaar    11  Bewuste foutdemo
 
   Browsers en installatie
@@ -46,7 +46,11 @@ MENU
       7) actie=(alle) ;;
       8) actie=(ui) ;;
       9) actie=(debug) ;;
-      10) actie=(codegen) ;;
+      10)
+        echo 'Oefening 4 in OEFENINGEN.md — Vacatures'
+        echo 'Welke uitkomst verwacht je? Kies alleen noodzakelijke cookies en klik onderaan de homepage op Vacatures.'
+        echo 'Kopieer de klik uit Codegen. Voeg je test toe, sla op en kies dan 3 om op Vacatures te zoeken.'
+        actie=(codegen) ;;
       11) actie=(foutdemo) ;;
       12) actie=(rapport) ;;
       13) actie=(typecheck) ;;

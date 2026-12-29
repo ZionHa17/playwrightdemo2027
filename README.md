@@ -2,6 +2,8 @@
 
 Kan een bezoeker van [Lancyr](https://www.lancyr.nl/) via **Ons verhaal** nog steeds lezen wie Lancyr is? Playwright bestuurt een echte browser. Je beschrijft de klik én de verwachte uitkomst in TypeScript. Playwright Test voert de stappen uit en maakt een rapport. Herhaal je de controle na een wijziging, dan kun je ontdekken of iets dat eerder werkte stuk is gegaan.
 
+> **Nu ben jij aan de beurt.** [Probeer de link Vacatures](OEFENINGEN.md#4-vacatures). Start `bash demo.sh`, kies bij de eerste installatie **14** en daarna **10** om je klik op te nemen. Je schrijft de test zelf.
+
 **[Zelf oefenen](OEFENINGEN.md)** · **[Probleem oplossen](PROBLEEMOPLOSSING.md)** · [Bestanden](#bestanden) · [Begrippen](#begrippen)
 
 ## Begin hier

@@ -37,14 +37,26 @@ De woorden mogen onderdeel zijn van een langere titel. Hier weten we dat de spee
 
 </details>
 
-## 4. Schrijf je eerste test · 5 minuten
+## 4. Vacatures
 
-Kan een bezoeker via de homepage de vacaturepagina vinden? Stop op de informatiepagina. Open geen sollicitatieformulier.
+**Schrijf je eerste test in vijf minuten.** Je kunt hier direct beginnen. Open `bash demo.sh` en kies bij een nieuwe installatie eerst **14**.
 
-1. Kies **10**. Codegen toont code terwijl je klikt. Kies alleen noodzakelijke cookies en klik op **Vacatures**. Kopieer de regel die op de link klikt. Sluit de vensters.
-2. Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts). Voeg binnen `describe`, direct boven `const bestemmingen`, een test toe. Gebruik **Ons verhaal** als voorbeeld. De voorbereiding opent de homepage en regelt de cookies al.
-3. Geef de test een naam met **Vacatures**. Gebruik de klik uit Codegen. Controleer in hetzelfde tabblad het pad `/vacatures/` en de zichtbare kop **Kom werken bij Lancyr**.
-4. Sla op en kies **3**. Typ `Vacatures`. Open **12** en zoek de twee controles.
+**Bedenk vóór je klikt** hoe je weet dat je op de vacaturepagina bent. Wat verwacht je in de adresbalk te zien? Welke kop zou je als bezoeker willen lezen?
+
+1. Kies **10**. Codegen opent de homepage van Lancyr en toont code terwijl je klikt. Kies zo nodig alleen noodzakelijke cookies. Scrol helemaal naar beneden en klik op de link **Vacatures**. Stop op de informatiepagina. Open geen sollicitatieformulier.
+2. Kopieer de regel die op **Vacatures** klikt. Sluit de Codegen-vensters.
+3. Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts) in je editor. Zoek `const bestemmingen`. Plak het volgende blok direct **boven** die regel, binnen `describe`. De voorbereiding opent de homepage en regelt de cookies al.
+
+```ts
+  test('Vacatures opent de vacaturepagina', async ({ page }) => {
+    // Plak hier de klik uit Codegen.
+    await expect(page).toHaveURL('/vacatures/');
+    await expect(page.getByRole('heading', { name: 'Kom werken bij Lancyr' })).toBeVisible();
+  });
+```
+
+4. Vervang de commentaarregel door de klik uit Codegen en sla het bestand op. Vergelijk de twee controles met je eigen voorspelling.
+5. Kies **3** en typ `Vacatures`. Pas na het toevoegen en opslaan bestaat die test. Kies daarna **12** en zoek de klik en de twee controles in het rapport.
 
 **Controle** — bij deze selectie verwacht je één geslaagde test. Vanaf nu telt optie **2** zes tests zolang je toevoeging in het bestand staat.
 
