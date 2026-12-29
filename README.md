@@ -2,7 +2,7 @@
 
 Kan een bezoeker van [Lancyr](https://www.lancyr.nl/) via **Ons verhaal** nog steeds lezen wie Lancyr is? Playwright bestuurt een echte browser. Je beschrijft de klik én de verwachte uitkomst in TypeScript. Playwright Test voert de stappen uit en maakt een rapport. Herhaal je de controle na een wijziging, dan kun je ontdekken of iets dat eerder werkte stuk is gegaan.
 
-> **Nu ben jij aan de beurt.** [Probeer de link Vacatures](OEFENINGEN.md#4-vacatures). Start `bash demo.sh`, kies bij de eerste installatie **14** en daarna **10** om je klik op te nemen. Je schrijft de test zelf.
+> **Nu ben jij aan de beurt.** [Probeer de link Vacatures](OEFENINGEN.md#4-vacatures). Start `bash demo.sh`, kies eenmalig **14** en open daarna oefening 4. Je voegt zelf de zesde test toe.
 
 **[Zelf oefenen](OEFENINGEN.md)** · **[Probleem oplossen](PROBLEEMOPLOSSING.md)** · [Bestanden](#bestanden) · [Begrippen](#begrippen)
 
@@ -34,9 +34,23 @@ bash demo.sh
 
 Zie je `1 failed`? Bekijk direct het rapport met **12**. Een nieuwe test vervangt het vorige rapport. [Zo lees je de foutmelding](PROBLEEMOPLOSSING.md).
 
+## Waarom ziet mijn rapport er anders uit?
+
+De video toont **drie geslaagde uitvoeringen van Ons verhaal** (Chromium, Firefox en mobiele emulatie) **en één bewuste fout** in hetzelfde rapport. In dit project kies je de onderdelen zelf. **12** opent het rapport van de laatste testuitvoering. Het telt eerdere keuzes niet bij elkaar op.
+
+| Wat wil je terugzien? | Keuzes | Verwacht bij een ongewijzigd project |
+|---|---|---|
+| Ons verhaal op desktop | **S → 12** | Eén geslaagde test met trace |
+| Over ons op een nagebootste telefoon | **M → 12** | Dezelfde testnaam, met de stap *Open Over ons* |
+| De verkeerde titel onderzoeken | **11 → 12** | Eén mislukte titelcontrole |
+| Alle gewone tests in Chromium | **2 → 12** | Vijf geslaagde tests |
+| Je eigen Vacatures-test | [Oefening 4](OEFENINGEN.md#4-vacatures), dan **3 → Vacatures → 12** | Eén geslaagde test na het opslaan |
+
+**10** opent Codegen. Het registreert je handelingen en stelt code voor. Pas als je de code in een testbestand opslaat en de test uitvoert, krijg je een nieuw rapport.
+
 ## Wat heb je zojuist getest?
 
-Hier zie je de desktopversie van de drie belangrijkste regels uit [de navigatietest](tests/02-navigatie.spec.ts). De voorbereiding opent de homepage al.
+Hier zie je de desktopversie van de drie belangrijkste regels uit [de navigatietest](tests/02-navigatie.spec.ts). In het volledige bestand opent `beforeEach` de homepage en handelt de cookiemelding af. De variabele `linknaam` kiest tussen **Ons verhaal** en **Over ons**.
 
 ```ts
 await page.getByRole('link', { name: 'Ons verhaal', exact: true }).click();
@@ -50,7 +64,7 @@ await expect(page.getByRole('heading', { name: 'Wij zijn Lancyr' })).toBeVisible
 
 Als de pagina na de klik leeg blijft op het juiste adres, slaagt stap 2 en faalt stap 3. Groen zegt alleen iets over de uitgevoerde controles.
 
-**Probeer nu [oefening 1](OEFENINGEN.md)** om een test regel voor regel te volgen.
+Wil je zelf een test schrijven? [Ga naar Vacatures](OEFENINGEN.md#4-vacatures). Wil je eerst regel voor regel meekijken? [Begin met de cookievoorkeuren](OEFENINGEN.md).
 
 ## Bestanden
 
@@ -88,13 +102,13 @@ Na installatie bevat `node_modules/` de lokale programma’s. Na een test vind j
 |---|---|
 | Vertraagd meekijken en trace bewaren | `bash demo.sh presentatie` |
 | Dezelfde bestemming op een nagebootste telefoon | `bash demo.sh mobiel` |
-| Alle vijf tests in Chromium | `bash demo.sh test` |
+| Alle gewone tests in Chromium | `bash demo.sh test` |
 | Eén bestand | `bash demo.sh basis` of `bash demo.sh test tests/02-navigatie.spec.ts` |
 | Eén test op naam | `bash demo.sh test --grep "Ons verhaal"` |
 | Meekijken in een browser | `bash demo.sh test --headed --grep Privacy` |
 | Alleen Firefox | `bash demo.sh browser firefox` |
 | Alleen WebKit | `bash demo.sh browser webkit` |
-| Drie browsers, vijftien tests | `bash demo.sh alle` |
+| Drie browsers, elk met dezelfde tests | `bash demo.sh alle` |
 | UI Mode | `bash demo.sh ui` |
 | Eerste test met Inspector (`--debug`) | `bash demo.sh debug` |
 | Handelingen opnemen | `bash demo.sh codegen` |

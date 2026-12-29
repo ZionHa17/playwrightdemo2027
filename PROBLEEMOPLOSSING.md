@@ -15,6 +15,9 @@
 | `Executable doesn't exist` | Kies **14** voor Chromium of **15** voor alle browsers. Controleer of de installatie zonder fouten eindigt. |
 | `Host system is missing dependencies` | Op ondersteunde Linux-systemen kan `bash demo.sh install --with-deps chromium` de systeembibliotheken installeren. Daarvoor kunnen beheerdersrechten nodig zijn. Fedora en WSL kunnen extra stappen vereisen. |
 | Er verschijnt geen browser | **1** en **2** draaien zonder venster. Kies **S** om mee te kijken. Bij een melding over `DISPLAY` heb je voor zichtbare tests een grafische omgeving nodig. |
+| Ik zie na Codegen nog het vorige rapport | Codegen schrijft geen test in je project. Volg [oefening 4](OEFENINGEN.md#4-vacatures), sla de klik en controles op en kies **3** gevolgd door `Vacatures`. |
+| Ik zie één resultaat in plaats van vier | De video combineert vier uitvoeringen. In het menu zie je [alleen de laatste uitvoering](README.md#waarom-ziet-mijn-rapport-er-anders-uit). |
+| De vacaturetest blijft op de homepage | Controleer of de klik vóór de twee controles staat en of hij niet achter `//` staat. Dat teken maakt van de rest van de regel commentaar. |
 | `No tests found` | Sla je wijzigingen op. Kies **3** en gebruik een deel van de testnaam, bijvoorbeeld `Ons verhaal`. Bekijk de beschikbare tests met `bash demo.sh test --list --reporter=list`. |
 
 ## Een test wordt rood

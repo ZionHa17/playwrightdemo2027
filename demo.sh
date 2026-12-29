@@ -12,15 +12,16 @@ menu() {
 
   Lancyr  |  Playwright-demo
   ────────────────────────────────────────────
-  Nieuw met Playwright? Begin met S en kies daarna 12.
+  Eerste keer? Kies 14 om Chromium te installeren.
+  Meekijken: S → 12       Zelf oefenen: 10 → 3 → 12
    S  Kijk mee hoe Lancyr ‘Ons verhaal’ opent
-  12  Bekijk het laatste resultaat en de stappen
+  12  Bekijk het rapport van de laatste testuitvoering
    M  Vergelijk dezelfde test op een nagebootste telefoon
 
   Zelf proberen
    1  Eerste codevoorbeeld     8  Teststappen bekijken (UI Mode)
    2  Alle tests (Chromium)    9  Stap voor stap (Inspector)
-   3  Zoeken op testnaam      10  Vacatures oefenen (Codegen)
+   3  Zoeken op testnaam      10  Klikken opnemen (Codegen) · Vacatures
    4  Alle tests zichtbaar    11  Bewuste foutdemo
 
   Browsers en installatie
@@ -39,6 +40,10 @@ MENU
       3)
         read -r -p 'Deel van de testnaam, bijvoorbeeld Ons verhaal (Enter = terug) > ' naam || return 0
         [[ -n "$naam" ]] || continue
+        if [[ "$naam" == Vacatures ]] && ! grep -qi 'Vacatures' tests/*.spec.ts; then
+          echo 'Voeg eerst je eigen test toe volgens oefening 4 in OEFENINGEN.md. Codegen slaat de test niet automatisch op.'
+          continue
+        fi
         actie=(test --grep "$naam") ;;
       4) actie=(test --headed) ;;
       5) actie=(browser firefox) ;;
@@ -49,10 +54,16 @@ MENU
       10)
         echo 'Oefening 4 in OEFENINGEN.md — Vacatures'
         echo 'Welke uitkomst verwacht je? Kies alleen noodzakelijke cookies en klik onderaan de homepage op Vacatures.'
-        echo 'Kopieer de klik uit Codegen. Voeg je test toe, sla op en kies dan 3 om op Vacatures te zoeken.'
+        echo 'Plak de klik in het voorbeeld uit oefening 4. Sla op en kies 3 om op Vacatures te zoeken.'
         actie=(codegen) ;;
       11) actie=(foutdemo) ;;
-      12) actie=(rapport) ;;
+      12)
+        if [[ ! -f playwright-report/index.html ]]; then
+          echo 'Nog geen rapport. Kies S of 1 om een test uit te voeren en daarna 12.'
+          continue
+        fi
+        echo 'Het rapport toont de laatste testuitvoering. Druk in deze terminal op Ctrl+C om terug te keren.'
+        actie=(rapport) ;;
       13) actie=(typecheck) ;;
       14) actie=(install) ;;
       15) actie=(install chromium firefox webkit) ;;
@@ -67,11 +78,16 @@ MENU
     trap 'echo' INT
     if bash demo.sh "${actie[@]}"; then
       case "${actie[0]}" in
-        presentatie|mobiel) echo 'Geslaagd. Kies 12 en open de test om de klik en de controles terug te zien.' ;;
+        install) echo 'Kies S om mee te kijken of 10 om zelf een klik op te nemen.' ;;
+        codegen) echo 'Codegen maakt geen rapport. Sla je test op, kies 3 en typ Vacatures. Kies daarna 12.' ;;
+        foutdemo) echo 'De titelcontrole slaagt. Zet de oorspronkelijke titel terug voor de volgende oefening.' ;;
+        test|basis|browser|alle|presentatie|mobiel) echo 'Geslaagd. Kies 12 en open de test om de klik en de controles terug te zien.' ;;
       esac
     else
-      if [[ "$keuze" == 11 ]]; then
-        echo 'Controleer met optie 12 of de titel het verschil verklaart.'
+      if [[ $? == 130 ]]; then
+        echo 'Terug naar het menu.'
+      elif [[ "$keuze" == 11 ]]; then
+        echo 'Open 12. Alleen de vergelijking met de speelgoedwinkel is de bedoelde fout. Bekijk bij een andere fout PROBLEEMOPLOSSING.md.'
       else
         echo 'Opdracht gestopt of mislukt. Bekijk de uitvoer hierboven.'
       fi
