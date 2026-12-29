@@ -17,6 +17,7 @@ menu() {
    S  Kijk mee hoe Lancyr ‘Ons verhaal’ opent
   12  Bekijk het rapport van de laatste testuitvoering
    M  Vergelijk dezelfde test op een nagebootste telefoon
+   R  Vier resultaten zoals in de video (Firefox nodig, één bewuste fout)
 
   Zelf proberen
    1  Cookievoorkeuren         8  Teststappen bekijken (UI Mode)
@@ -30,11 +31,12 @@ menu() {
    7  Alle drie browsers      15  Alle browsers installeren
    0  Afsluiten
 MENU
-    read -r -p 'Kies een nummer, S of M en druk op Enter > ' keuze || return 0
+    read -r -p 'Kies een nummer, S, M of R en druk op Enter > ' keuze || return 0
     case "$keuze" in
       0) return 0 ;;
       s|S) actie=(presentatie) ;;
       m|M) actie=(mobiel) ;;
+      r|R) actie=(vergelijk) ;;
       1) actie=(basis) ;;
       2) actie=(test) ;;
       3)
@@ -53,7 +55,7 @@ MENU
       9) actie=(debug) ;;
       10)
         echo 'Oefening 4 in OEFENINGEN.md — Vacatures'
-        echo 'Welke uitkomst verwacht je? Kies alleen noodzakelijke cookies en klik onderaan de homepage op Vacatures.'
+        echo 'Welke uitkomst verwacht je? Kies zo nodig alleen noodzakelijke cookies en klik onderaan de homepage op Vacatures.'
         echo 'Kopieer de opdracht met Vacatures en .click() voordat je Codegen sluit.'
         actie=(codegen) ;;
       11) actie=(foutdemo) ;;
@@ -67,7 +69,7 @@ MENU
       13) actie=(typecheck) ;;
       14) actie=(install) ;;
       15) actie=(install chromium firefox webkit) ;;
-      *) echo 'Kies S, M of een nummer van 0 tot en met 15.'; continue ;;
+      *) echo 'Kies S, M, R of een nummer van 0 tot en met 15.'; continue ;;
     esac
 
     # Laat ook het bijbehorende commando zien, zodat je het later zelf kunt typen.
@@ -80,12 +82,16 @@ MENU
       case "${actie[0]}" in
         install) echo 'Kies S om mee te kijken of 10 om zelf een klik op te nemen.' ;;
         codegen) echo 'Open tests/02-navigatie.spec.ts. Zoek KLIK en volg oefening 4 in OEFENINGEN.md.' ;;
+        vergelijk) echo 'Alles geslaagd. Controleer of je de foutdemo al hebt gecorrigeerd.' ;;
         foutdemo) echo 'De titelcontrole slaagt. Zet de oorspronkelijke titel terug voor de volgende oefening.' ;;
         test|basis|browser|alle|presentatie|mobiel) echo 'Kies 12 om het rapport te openen.' ;;
       esac
     else
       if [[ $? == 130 ]]; then
         echo 'Terug naar het menu.'
+      elif [[ "${actie[0]}" == vergelijk ]]; then
+        echo 'Kies 12. Verwacht drie geslaagde tests en alleen de verkeerde titel in rood.'
+        echo 'Ontbreekt Firefox? Kies 15 om alle browsers te installeren.'
       elif [[ "$keuze" == 11 ]]; then
         echo 'Open 12. Alleen de vergelijking met de speelgoedwinkel is de bedoelde fout. Bekijk bij een andere fout PROBLEEMOPLOSSING.md.'
       else
@@ -133,6 +139,9 @@ case "$opdracht" in
   ui)       exec "$pw" test --project=chromium --ui "$@" ;;
   debug)    exec "$pw" test --project=chromium tests/01-basis.spec.ts --debug "$@" ;;
   codegen)  exec "$pw" codegen https://www.lancyr.nl/ "$@" ;;
+  vergelijk)
+    echo 'Ons verhaal in Chromium, Firefox en mobiele emulatie, plus de bewuste foutdemo.'
+    LANCYR_VERGELIJK=1 exec "$pw" test --config=foutdemo.config.ts --trace=on "$@" ;;
   foutdemo) exec "$pw" test --config=foutdemo.config.ts "$@" ;;
   rapport)  exec "$pw" show-report "$@" ;;
   typecheck) exec ./node_modules/.bin/tsc --noEmit "$@" ;;

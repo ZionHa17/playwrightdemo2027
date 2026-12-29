@@ -28,8 +28,8 @@ Deze eerste oefening gebruikt een korter voorbeeld dan *Ons verhaal*. Je opent a
 
 ## 3. Onderzoek en herstel een fout
 
-1. Kies **11** en daarna **12**. Zoek *Expected* en *Received*. Bepaal welke van de twee titels bij Lancyr hoort. Bekijk de screenshot en de mislukte stap in de trace.
-2. Open [de foutdemo](foutdemo/titel.spec.ts). Bewaar de regel met `toHaveTitle` zodat je hem kunt terugzetten. Vervang de hele laatste regel met `toHaveTitle` door de correctie hieronder en sla op. Laat de regel met de hoofdkop staan.
+1. Kies **11** en daarna **12**. Heb je het rapport van **R** al open? Klik dan meteen op de rode test. Zoek *Expected* en *Received*. Bepaal welke van de twee titels bij Lancyr hoort. Bekijk de screenshot en de mislukte stap in de trace.
+2. Open [de foutdemo](foutdemo/titel.spec.ts). Bewaar de regel met `toHaveTitle` zodat je hem kunt terugzetten. Vervang alleen de regel met `toHaveTitle` door de correctie hieronder en sla op. Laat de regel met de hoofdkop staan.
 3. Kies opnieuw **11**. De testnaam blijft dezelfde, maar je verwacht nu `1 passed`. Zet daarna de originele regel terug en sla op.
 
 <details>
@@ -47,11 +47,12 @@ De woorden mogen onderdeel zijn van een langere titel. Hier weten we dat de spee
 
 **Wat moet een bezoeker zien na een klik op Vacatures?** Bedenk eerst welk adres en welke kop je verwacht. Je gaat de klik opnemen en twee controles uitvoeren.
 
-1. Start `bash demo.sh`. Kies bij een nieuwe installatie eerst **14** en daarna **10**. Codegen opent een browser en een venster met code.
+1. Start `bash demo.sh` als het menu nog niet open is. Installeer eenmalig met **14**. Kies **10**. Codegen opent een browser en een venster met code.
 2. Kies zo nodig alleen noodzakelijke cookies. Scrol naar de links onderaan de homepage en klik op **Vacatures**. Stop op de informatiepagina.
-3. Kopieer uit Codegen alleen de opdracht met `Vacatures` die eindigt op `.click();`. Sluit de vensters. De rest van de navigatie is al geregeld in `beforeEach`.
-4. Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts). Zoek het losse woord `KLIK` in oefening 4. Vervang dit woord door de gekopieerde opdracht. Haal daarna de `//` aan het begin van de vijf testregels weg, van `test('Vacatures` tot en met `});`. Sla op.
-5. Kies **3**, typ `Vacatures` en druk op Enter. Verwacht `1 passed`. Kies **12**. Kun je de klik en beide controles terugvinden?
+3. Zoek in Codegen de opdracht die begint met `await page`, de link **Vacatures** selecteert en eindigt op `.click();`. Kopieer alleen die opdracht. De test opent de homepage en regelt de cookies al in `beforeEach`.
+4. Open [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts). Zoek `KLIK` en vervang alleen dat woord door de gekopieerde opdracht. Sluit Codegen.
+5. Activeer de vijf regels van `test('Vacatures` tot en met `});` door de `//` aan het begin van elke regel te verwijderen. Laat de uitleg erboven in commentaar. Sla op.
+6. Kies **3**, typ `Vacatures` en druk op Enter. Verwacht `1 passed`. Kies **12**. Kun je de klik en beide controles terugvinden?
 
 <details>
 <summary>Vergelijk je test met een mogelijke uitwerking</summary>

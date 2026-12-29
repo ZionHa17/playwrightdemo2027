@@ -4,7 +4,7 @@ Playwright bedient een browser en controleert wat er na een handeling gebeurt. H
 
 ## Starten
 
-Je hebt Bash, Node.js 24 met Corepack en internet nodig. Gebruik op Windows bijvoorbeeld Git Bash. Pak de ZIP uit en open de map met `demo.sh` in je editor. Open daar een terminal.
+Je hebt Bash, Node.js 24 met Corepack en internet nodig. Voor opties zoals **S** en Codegen heb je een grafische omgeving nodig. Gebruik op Windows bijvoorbeeld Git Bash. Pak de ZIP uit en open de map met `demo.sh` in je editor. Open daar een terminal.
 
 <details>
 <summary>Project ophalen met Git in plaats van de ZIP</summary>
@@ -26,6 +26,8 @@ Kies telkens één optie en druk op Enter.
 2. **S** opent [Lancyr](https://www.lancyr.nl/) en klikt op **Ons verhaal**. Kijk mee zonder zelf te klikken. De browser sluit vanzelf. Verwacht `1 passed`.
 3. **12** opent het rapport. Klik op de testnaam en klap *Test Steps* uit. Open bij *Traces* de voorvertoning en vergelijk *Before* en *After* bij de klik. Druk in de terminal op Ctrl+C om terug te keren.
 
+Geen grafische omgeving? Kies **1** voor een eerste test zonder browservenster.
+
 Zie je `1 failed`? Bekijk het rapport vóór je een nieuwe test start. [Hulp bij fouten](PROBLEEMOPLOSSING.md).
 
 ## Zelf proberen
@@ -39,9 +41,15 @@ Zie je `1 failed`? Bekijk het rapport vóór je een nieuwe test start. [Hulp bij
 | Alle gewone tests draaien | **2** voor vijf tests, zes als je Vacatures hebt toegevoegd |
 | Afsluiten | **0** |
 
-## Waarom ziet mijn rapport er anders uit?
+## Het rapport uit de video
 
-De video toont drie uitvoeringen van *Ons verhaal* en één bewuste fout samen. **12** toont alleen de laatste testuitvoering. Na **S** zie je dus één test. Codegen maakt geen rapport.
+**12** toont alleen de laatste testuitvoering. Na **S** zie je één test. Wil je de vier resultaten uit de video naast elkaar zien?
+
+1. Installeer ook Firefox. Kies **15** voor alle browsers of sluit het menu met **0**, voer `bash demo.sh install firefox` uit en start `bash demo.sh` opnieuw.
+2. Kies **R**. Playwright voert **Ons verhaal** uit in Chromium, Firefox en mobiele emulatie. Daarna volgt de bewuste fout. Verwacht `3 passed` en `1 failed`.
+3. Kies **12**. Open eerst het groene Chromium-resultaat en bekijk de stappen. Open daarna de rode titelcontrole. Welke titel verwachtte de test en wat stond er werkelijk? [Onderzoek en herstel de fout](OEFENINGEN.md#3-onderzoek-en-herstel-een-fout).
+
+Heb je de titel al gecorrigeerd? Dan kunnen alle vier de tests slagen. Optie **2** voert de gewone tests uit zonder de oefenfout. Codegen (**10**) registreert handelingen en maakt zelf geen rapport.
 
 ## Wat heb je zojuist getest?
 
@@ -69,7 +77,7 @@ Begin met de eerste twee bestanden. Je hoeft voor de oefeningen niets aan de ins
 | [tests/02-navigatie.spec.ts](tests/02-navigatie.spec.ts) | De route **Ons verhaal** en drie links die een nieuw tabblad openen. Elke rij in `bestemmingen` levert één test op. Samen met de basistest zijn dat vijf tests. |
 | [demo.sh](demo.sh) | Het enige Bash-script. Het menu toont het commando dat bij je keuze hoort. |
 | [playwright.config.ts](playwright.config.ts) | Startadres, browsers en rapportage. Eén worker voert de tests na elkaar uit. Er zijn geen automatische herkansingen. |
-| [foutdemo/titel.spec.ts](foutdemo/titel.spec.ts) en [foutdemo.config.ts](foutdemo.config.ts) | De expres verkeerde titel staat in een aparte testmap. Alleen optie **11** kiest deze configuratie. |
+| [foutdemo/titel.spec.ts](foutdemo/titel.spec.ts) en [foutdemo.config.ts](foutdemo.config.ts) | De expres verkeerde titel staat in een aparte testmap. Optie **11** draait de foutdemo los. **R** combineert die met de drie uitvoeringen uit de video. |
 | `package.json`, `pnpm-lock.yaml` en `tsconfig.json` | De benodigde pakketten, hun precieze versies en de instellingen voor TypeScript. |
 
 Na installatie bevat `node_modules/` de lokale programma’s. Na een test vind je het rapport in `playwright-report/` en bijvoorbeeld een screenshot bij fouten in `test-results/`. Deze mappen worden automatisch aangemaakt.
@@ -87,7 +95,7 @@ Na installatie bevat `node_modules/` de lokale programma’s. Na een test vind j
 | `describe`, `beforeEach`, `step` | Groepeer verwante tests, doe de voorbereiding vóór elke test en geef herkenbare stappen een naam in het rapport. |
 | `popup` | Een nieuw tabblad of venster. De test luistert al vóór de klik zodat hij het openen niet mist. |
 | Headless en headed | Zonder of met zichtbaar browservenster. Beide gebruiken een echte browser. |
-| Trace | Een tijdlijn van acties, momentopnamen en technische details. Bij **S** en **M** bewaren we die ook na succes. |
+| Trace | Een tijdlijn van acties, momentopnamen en technische details. Bij **S**, **M** en **R** bewaren we die ook na succes. |
 
 ## Commando’s
 
@@ -108,6 +116,7 @@ Je kunt de tests ook rechtstreeks vanuit de projectmap starten. Het menu toont b
 | Eerste test met Inspector (`--debug`) | `bash demo.sh debug` |
 | Handelingen opnemen | `bash demo.sh codegen` |
 | TypeScript controleren | `bash demo.sh typecheck` |
+| Vier resultaten zoals in de video | `bash demo.sh vergelijk` |
 | Alleen de opzettelijke fout | `bash demo.sh foutdemo` |
 | Laatste HTML-rapport openen | `bash demo.sh rapport` |
 
